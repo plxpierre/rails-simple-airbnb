@@ -1,0 +1,78 @@
+<div class="banner" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1493809842364-78817add7ffb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80'); height: 300px; background-size: cover; background-position: center;">
+</div>
+
+<div class="container mt-n5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8">
+
+      <div class="bg-white p-4 shadow-sm border rounded mb-4" style="margin-top: -50px; position: relative;">
+        <h1 class="fw-bold"><%= @flat.name %></h1>
+        <p class="text-muted"><%= @flat.address %></p>
+      </div>
+
+      <div class="bg-white p-4 shadow-sm border rounded">
+        <h3 class="fw-bold mb-3">A bit about this space</h3>
+        <p><%= @flat.description %></p>
+
+        <hr class="my-4">
+
+        <div class="d-flex">
+          <div class="me-5">
+            <i class="fa-solid fa-users text-primary"></i>
+            <span class="ms-2"><%= @flat.number_of_guests %> guests</span>
+          </div>
+          <div>
+            <i class="fa-solid fa-euro-sign text-primary"></i>
+            <span class="ms-2"><%= @flat.price_per_night %> per night</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="bg-white p-4 shadow-sm border rounded">
+        <h4 class="fw-bold mb-4">Actions</h4>
+        <div class="d-grid gap-2">
+          <%= link_to "Edit this flat", edit_flat_path(@flat), class: "btn btn-warning text-white" %>
+          <%= link_to "Delete", flat_path(@flat),
+              data: { turbo_method: :delete, turbo_confirm: "Are you sure?" },
+              class: "btn btn-outline-danger" %>
+          <%= link_to "Back to list", flats_path, class: "btn btn-light border" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<%# base %>
+
+<div id="<%= dom_id @flat %>">
+  <p>
+    <strong>Name:</strong>
+    <%= @flat.name %>
+  </p>
+
+  <p>
+    <strong>Address:</strong>
+    <%= @flat.address %>
+  </p>
+
+  <p>
+    <strong>Description:</strong>
+    <%= @flat.description %>
+  </p>
+
+   <p>
+    <strong>Price per night:</strong>
+    <%= @flat.price_per_night %>
+  </p>
+
+   <p>
+    <strong>Number of guests:</strong>
+    <%= @flat.number_of_guests %>
+  </p>
+  <%= link_to "Edit this flat", edit_flat_path(@flat) %> |
+   <%= link_to "Back to Flats", flats_path %>
+
+</div>

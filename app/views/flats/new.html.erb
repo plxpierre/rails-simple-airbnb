@@ -1,0 +1,74 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light mb-4 px-4 border-bottom">
+  <a class="navbar-brand fw-bold" href="<%= flats_path %>">Simple AirBnB</a>
+  <div class="collapse navbar-collapse justify-content-end">
+    <%= link_to "Back to list", flats_path, class: "btn btn-outline-primary" %>
+  </div>
+</nav>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-7 col-lg-6">
+      <div class="bg-white p-5 shadow-sm border rounded">
+        <h1 class="h3 fw-bold mb-2">Add a New Flat</h1>
+        <p class="text-muted mb-4">Tell us more about the amazing place you're sharing.</p>
+
+        <%= simple_form_for(@flat) do |f| %>
+          <%= f.input :name,
+                      label: "Flat Name",
+                      placeholder: "Light & Spacious Garden Flat London" %>
+
+          <%= f.input :address,
+                      placeholder: "10 Clifton Gardens London W9 1DT" %>
+
+          <%= f.input :description,
+                      placeholder: "A lovely summer feel for this spacious garden flat. Two double bedrooms, open plan living area, large kitchen and a beautiful conservatory",
+                      input_html: { rows: 5 } %>
+
+          <div class="row">
+            <div class="col-6">
+              <%= f.input :price_per_night,
+                          label: "Price per night (€)",
+                          collection: (50..500).step(10),
+                          prompt: "Price" %>
+            </div>
+            <div class="col-6">
+              <%= f.input :number_of_guests,
+                          label: "Max guests",
+                          collection: 1..15,
+                          prompt: "Guests" %>
+            </div>
+          </div>
+
+          <div class="d-grid mt-4">
+            <%= f.button :submit, "Create Flat", class: "btn btn-success" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<%# base %>
+
+
+<%= simple_form_for(@flat) do |f| %>
+  <%= f.error_notification %>
+  <%= f.error_notification message: f.object.errors[:base].to_sentence if f.object.errors[:base].present? %>
+
+  <div class="form-inputs">
+    <%= f.input :name %>
+    <%= f.input :address %>
+    <%= f.input :description %>
+    <%= f.input :price_per_night %>
+    <%= f.input :number_of_guests %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.button :submit %>
+  </div>
+
+  <div>
+  <%= link_to "Back to flats", flats_path %>
+</div>
+<% end %>
